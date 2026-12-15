@@ -3,7 +3,8 @@
 Two pictures that look the same, with a few things changed in the second. A new puzzle is painted
 every day; tap a difference in either picture to ring it, or print the pair.
 
-Status: built 2026-12-14. Not yet in Forgejo, CI, cluster-build or under launchd; port 8094.
+Status: built 2026-12-14; in Forgejo, CI and cluster-build the same day, under launchd on defiant
+(`com.lantz.spot-the-difference`) and public at `https://www.blantz.net/spot/` since 2026-12-15; port 8094.
 
 ## How a puzzle is made
 
@@ -77,10 +78,11 @@ Settings are `spot-the-difference.*` in `application.properties`; puzzles are fo
 `~/ai-env/spot-the-difference/puzzles` (`puzzle.json`, `first.jpg`, `second.jpg`). The art server
 paints one picture at a time for Music Maker, Poster Maker and this app alike, so a puzzle being
 painted makes their pictures wait. `run.sh`, `restart.sh`, `deploy.sh` and the plist in `deploy/`
-are as in the other apps and unused until the app is registered in cluster-build.
+are as in the other apps (`deploy.sh` checks, builds, puts the jar in `~/ai-env/spot-the-difference`
+and smoke-tests it).
 
 ## Not done
 
-- Forgejo repo, CI, cluster-build (port key, check-all, smoke test, monitoring), launchd.
+- GitHub mirror; installing the new Prometheus and Alloy entries on mini3 and defiant.
 - Hard does not always reach eight differences; the any-scene extras are untried.
 - More scenes; a scene of the visitor's own words.
