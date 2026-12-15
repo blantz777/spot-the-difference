@@ -5,6 +5,8 @@
 Two pictures that look the same, with a few things changed in the second. A new puzzle is painted
 every day; tap a difference in either picture to ring it, or print the pair.
 
+**Try it: [www.blantz.net/spot](https://www.blantz.net/spot/)**
+
 Status: built 2026-12-14; in Forgejo, CI and cluster-build the same day, under launchd on defiant
 (`com.lantz.spot-the-difference`) and public at `https://www.blantz.net/spot/` since 2026-12-15; port 8094.
 
