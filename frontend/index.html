@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spot the Difference</title>
+  <!-- Spock's typefaces -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+
+<div class="header">
+  <div class="header-icon">🔍</div>
+  <div>
+    <div class="header-title">Spot the Difference</div>
+    <div class="header-sub">Two pictures, a few differences</div>
+  </div>
+</div>
+
+<div class="body">
+  <div id="error-box" class="error-box hidden"></div>
+
+  <!-- ── The puzzles kept, and at home making one ── -->
+  <div id="panel-home" class="narrow hidden">
+    <h1 class="question">Puzzles to play</h1>
+    <p class="lead" id="today-note"></p>
+    <div class="wall" id="wall"></div>
+
+    <form id="puzzle-form" class="hidden" autocomplete="off">
+      <h2 class="wall-title">Make one now</h2>
+      <p class="lead">
+        A new puzzle is painted every night by itself. Here at home you can also have one painted
+        now: it takes a few minutes.
+      </p>
+      <div class="choices" id="scenes"></div>
+
+      <div class="field-label">How hard?</div>
+      <div class="choices levels" id="levels"></div>
+      <div class="hint" id="level-hint"></div>
+
+      <label class="field-label" for="title">A title (optional)</label>
+      <input type="text" id="title" placeholder="e.g. Grandpa's farm" />
+
+      <div class="btn-row">
+        <button type="submit" class="btn" id="btn-make" disabled>Make the puzzle</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ── The wait ── -->
+  <div id="panel-working" class="narrow hidden">
+    <div class="spinner">
+      <div class="spinner-icon">🎨</div>
+      <div id="working-title"></div>
+      <div class="spinner-sub" id="working-sub"></div>
+      <div class="elapsed" id="elapsed"></div>
+    </div>
+  </div>
+
+  <!-- ── A puzzle ── -->
+  <div id="panel-puzzle" class="hidden">
+    <h1 class="question" id="puzzle-title"></h1>
+    <div class="puzzle-day" id="puzzle-day"></div>
+    <div class="score">
+      <div class="dots" id="dots"></div>
+      <span id="status"></span>
+    </div>
+    <div class="pair">
+      <div class="pic" id="pic-first"><img id="img-first" alt="The first picture" /></div>
+      <div class="pic" id="pic-second"><img id="img-second" alt="The second picture, with the differences" /></div>
+    </div>
+    <div class="hint" id="how">Tap a difference in either picture.</div>
+    <div class="action-row">
+      <button type="button" class="btn" id="btn-more">More puzzles</button>
+      <button type="button" class="btn-outline" id="btn-restart">Start over</button>
+      <button type="button" class="btn-outline" id="btn-reveal">Show me</button>
+      <button type="button" class="btn-outline" id="btn-print">Print</button>
+      <button type="button" class="btn-outline btn-danger hidden" id="btn-delete">Delete</button>
+    </div>
+  </div>
+
+</div><!-- /.body -->
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

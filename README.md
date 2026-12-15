@@ -1,0 +1,86 @@
+# Spot the Difference
+
+Two pictures that look the same, with a few things changed in the second. A new puzzle is painted
+every day; tap a difference in either picture to ring it, or print the pair.
+
+Status: built 2026-12-14. Not yet in Forgejo, CI, cluster-build or under launchd; port 8094.
+
+## How a puzzle is made
+
+1. The scene is painted once (`ArtClient.scene`: the router's `/v1/images/art`, kind `slide`,
+   Z-Image Turbo, about 50 s). There are eight scenes (`Scenes`: farm, beach, playground, space,
+   sea, toy shop, garden, snow), each a fixed description with twelve changes that suit it.
+2. For one change at a time the painter is shown the scene and asked to paint it again with only
+   that changed (`ArtClient.changed`: kind `poster`, FLUX.2 klein 4B, about 28 s). The painter
+   never keeps the rest exactly, so its picture is not used as it is.
+3. `Differences` compares the two: smoothed colours, a pixel counts when a channel differs by more
+   than 45, specks are dropped, pixels near each other are joined, and each connected group that
+   is big enough for the level and no wider than a detail is a patch. The painter often changes
+   more than it was asked (a flag goes when the boat goes); every patch is a difference of its
+   own.
+4. `Assembly` pastes only the patches, feathered at the edge, into a copy of the scene. Everything
+   else in the second picture is the first picture's own pixels, so there is nothing to find but
+   the differences. A patch closer than 30 pixels to one already taken is left out, and one
+   changed picture gives two differences at most.
+5. This goes on until the level's number is found or the changes run out (the scene's twelve in
+   the puzzle's own order, then four that fit any scene). Three or more is a puzzle; fewer fails.
+
+| Level  | Differences | Smallest patch |
+|--------|-------------|----------------|
+| Easy   | 4           | 0.18% of the picture |
+| Medium | 6           | 0.10%          |
+| Hard   | 8           | 0.05%          |
+
+A puzzle takes 3 to 8 minutes, which is why there is one a day and not one per visitor. The
+2026-12-14 beach puzzle (Hard) got 7 differences from 12 changes.
+
+## A puzzle a day
+
+`Daily` looks every five minutes (first 20 s after start) whether today's puzzle is there, and if
+not has it painted: the date picks the scene (day number mod 8) and the level (mod 3). A failed
+try moves on to the next scene, four tries a day. The newest `daily-kept` (60) days are kept.
+The date is this machine's own.
+
+Someone on the home network can also have a puzzle painted now ("Make one now": scene, level,
+title) and delete puzzles. A request with `X-Forwarded-For` came through the reverse proxy and is
+an outside visitor: no form, 403 on making and deleting. Apache's `mod_proxy` adds that header by
+default; a proxy that strips it would open making to everyone.
+
+## The page
+
+- Opens on today's puzzle; "More puzzles" lists the earlier days and the ones made at home. A
+  puzzle's address (`?p=<id>`) brings it back.
+- A tap inside a difference's ring (a little slack around it) rings it in both pictures; a tap
+  elsewhere shows a cross for a moment. Start over, Show me (the rest, dashed), Print (both
+  pictures, no rings).
+- All paths are relative, so it works under a path of another site (`/spot/`) with nothing set.
+
+## API
+
+- `GET /api/choices` → `{scenes, levels, limits, make}`; `make` says whether this visitor may.
+- `GET /api/today` → `{day, stage}`: `DONE` with the puzzle, `WAITING`/`PAINTING` with `found`
+  and `wanted`, or `NONE`.
+- `GET /api/puzzles` → the kept puzzles, newest first. `GET /api/puzzles/{id}` → a puzzle
+  (`id, scene, level, title, day, spots, created, mine`) or one on its way (`stage, found, wanted,
+  ahead, error`). A spot is `{x, y, r}`: its centre as shares of width and height, its radius as
+  a share of the width.
+- `GET /api/puzzles/{id}/first`, `/second` → the JPEGs.
+- `POST /api/puzzles` `{scene, level, title}` → 202 `{id}`; `DELETE /api/puzzles/{id}`. Home
+  network only.
+
+## Build and run
+
+    ./gradlew check       # Java and page tests, coverage gates, PMD, Spotless, ArchUnit
+    ./gradlew bootJar && java -jar build/libs/spot-the-difference-1.0.0.jar   # http://localhost:8094
+
+Settings are `spot-the-difference.*` in `application.properties`; puzzles are folders in
+`~/ai-env/spot-the-difference/puzzles` (`puzzle.json`, `first.jpg`, `second.jpg`). The art server
+paints one picture at a time for Music Maker, Poster Maker and this app alike, so a puzzle being
+painted makes their pictures wait. `run.sh`, `restart.sh`, `deploy.sh` and the plist in `deploy/`
+are as in the other apps and unused until the app is registered in cluster-build.
+
+## Not done
+
+- Forgejo repo, CI, cluster-build (port key, check-all, smoke test, monitoring), launchd.
+- Hard does not always reach eight differences; the any-scene extras are untried.
+- More scenes; a scene of the visitor's own words.

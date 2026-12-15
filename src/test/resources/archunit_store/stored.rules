@@ -1,0 +1,8 @@
+#
+#Mon Dec 14 18:55:53 EST 2026
+no\ classes\ should\ access\ standard\ streams=816b614d-fe3a-439c-be4b-06e86539308d
+no\ classes\ should\ call\ method\ System.getenv(String)\ or\ should\ call\ method\ System.getenv(),\ because\ settings\ and\ secrets\ come\ from\ Spring\ properties\ and\ ~/.config/ai-secrets=fd76c67d-d966-405c-b814-52d5257f8d44
+no\ classes\ should\ use\ JodaTime,\ because\ modern\ Java\ projects\ use\ the\ [java.time]\ API\ instead=0e8a720c-a534-404f-b6e3-6b8bc6752dfb
+no\ classes\ should\ use\ field\ injection,\ because\ field\ injection\ is\ considered\ harmful;\ use\ constructor\ injection\ or\ setter\ injection\ instead;\ see\ https\://stackoverflow.com/q/39890849\ for\ detailed\ explanations=d1b101f0-69fb-40ae-bc94-140b92628750
+no\ classes\ should\ use\ java.util.logging=d9364c1c-a215-4bd4-8e94-7db83f73947b
+slices\ matching\ 'com.lantz.(*).(*)..'\ should\ be\ free\ of\ cycles=1b9f3298-621a-4450-8bb7-bb860a7c4af3
