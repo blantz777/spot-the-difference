@@ -1,5 +1,6 @@
 package com.lantz.spotdifference;
 
+import com.lantz.appcommons.HomeNetwork;
 import jakarta.servlet.http.HttpServletRequest;
 import java.io.IOException;
 import java.time.Clock;
@@ -102,7 +103,7 @@ public class PuzzleController {
                         "hint", l.hint()))
             .toList());
     view.put("limits", Map.of("title", TITLE_MAX));
-    view.put("make", home(request));
+    view.put("make", HomeNetwork.direct(request));
     return view;
   }
 
@@ -115,7 +116,7 @@ public class PuzzleController {
   @PostMapping("/puzzles")
   public ResponseEntity<Map<String, String>> make(
       @RequestBody final Ask ask, final HttpServletRequest request) {
-    if (!home(request)) {
+    if (!HomeNetwork.direct(request)) {
       return ResponseEntity.status(HttpStatus.FORBIDDEN)
           .body(Map.of("error", "A new puzzle is painted here every day. Come back tomorrow!"));
     }
@@ -213,7 +214,7 @@ public class PuzzleController {
   public ResponseEntity<Void> delete(
       @PathVariable final String id, final HttpServletRequest request) throws IOException {
     if (store.find(id).isEmpty()) return ResponseEntity.notFound().build();
-    if (!home(request)) return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+    if (!HomeNetwork.direct(request)) return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
     store.delete(id);
     return ResponseEntity.noContent().build();
   }
@@ -236,13 +237,8 @@ public class PuzzleController {
     view.put("day", puzzle.day());
     view.put("spots", puzzle.spots());
     view.put("created", puzzle.created().toString());
-    view.put("mine", home(request));
+    view.put("mine", HomeNetwork.direct(request));
     return view;
-  }
-
-  /** Whether a request came straight from the home network, not through the reverse proxy. */
-  private static boolean home(final HttpServletRequest request) {
-    return request.getHeader("X-Forwarded-For") == null;
   }
 
   private static ResponseEntity<byte[]> picture(final Optional<byte[]> jpeg) {

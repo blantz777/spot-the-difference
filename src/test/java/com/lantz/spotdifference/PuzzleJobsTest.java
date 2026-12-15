@@ -9,6 +9,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.lantz.appcommons.testing.DirectExecutorService;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.file.Path;
