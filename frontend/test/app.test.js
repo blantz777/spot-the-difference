@@ -79,8 +79,52 @@ describe('today’s puzzle', () => {
 
     tap('pic-first', 0.8, 0.8)
     expect(rings().length).toBe(4)
-    expect(text('status')).toBe('You found all 2!')
+    expect(text('status')).toBe('2 of 2 found')
     expect(dotsOn()).toBe(2)
+  })
+
+  it('cheers when the last difference is found', async () => {
+    const { app } = await boot({ 'GET /api/today': reply(TODAY) })
+    tap('pic-second', 0.25, 0.5)
+    expect(visible('done')).toBe(false)
+    expect($('confetti').children).toHaveLength(0)
+    tap('pic-first', 0.8, 0.8)
+    expect(visible('done')).toBe(true)
+    expect(text('done-sub')).toBe('All 2 differences. Well done!')
+    const pieces = [...$('confetti').children]
+    expect([app.PIECES, app.TINTS]).toEqual([60, 8])
+    expect(pieces).toHaveLength(60)
+    expect(pieces[9].dataset.tint).toBe('1')
+    expect(pieces[3].style.left).toBe('11%')
+    expect(pieces[13].style.animationDelay).toBe('70ms')
+    expect(pieces[8].style.animationDuration).toBe('2020ms')
+    // Nothing is left to show: the cheer stays.
+    $('btn-reveal').click()
+    expect(visible('done')).toBe(true)
+    expect($('confetti').children[0]).toBe(pieces[0])
+
+    $('btn-restart').click()
+    expect(visible('done')).toBe(false)
+    expect($('confetti').children).toHaveLength(0)
+  })
+
+  it('does not cheer for differences it was asked to show', async () => {
+    await boot({ 'GET /api/today': reply(TODAY) })
+    tap('pic-first', 0.25, 0.5)
+    $('btn-reveal').click()
+    expect(visible('done')).toBe(false)
+    expect($('confetti').children).toHaveLength(0)
+  })
+
+  it('goes to the other puzzles from the cheer, the paper put away', async () => {
+    const { fetchMock } = await boot({ 'GET /api/today': reply(TODAY) })
+    tap('pic-first', 0.25, 0.5)
+    tap('pic-first', 0.8, 0.8)
+    $('btn-again').click()
+    await flush()
+    expect(visible('panel-home')).toBe(true)
+    expect($('confetti').children).toHaveLength(0)
+    expect(calls(fetchMock, 'GET', '/api/today').length).toBe(2)
   })
 
   it('marks a tap that found nothing, for a moment', async () => {
@@ -124,10 +168,10 @@ describe('today’s puzzle', () => {
     // After starting over, finding them all is the player's own doing again.
     tap('pic-first', 0.25, 0.5)
     tap('pic-first', 0.8, 0.8)
-    expect(text('status')).toBe('You found all 2!')
+    expect(text('status')).toBe('2 of 2 found')
     // Nothing is left to show.
     $('btn-reveal').click()
-    expect(text('status')).toBe('You found all 2!')
+    expect(text('status')).toBe('2 of 2 found')
     expect(document.querySelectorAll('.ring.shown').length).toBe(0)
   })
 

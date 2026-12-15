@@ -70,6 +70,14 @@
       <div class="dots" id="dots"></div>
       <span id="status"></span>
     </div>
+    <div id="done" class="done hidden" role="status">
+      <span class="done-emoji">🎉</span>
+      <div class="done-text">
+        <div class="done-title">You found them all!</div>
+        <div class="done-sub" id="done-sub"></div>
+      </div>
+      <button type="button" class="btn" id="btn-again">Another puzzle</button>
+    </div>
     <div class="pair">
       <div class="pic" id="pic-first"><img id="img-first" alt="The first picture" /></div>
       <div class="pic" id="pic-second"><img id="img-second" alt="The second picture, with the differences" /></div>
@@ -85,6 +93,9 @@
   </div>
 
 </div><!-- /.body -->
+
+<!-- Paper falling over the page when the last difference is found -->
+<div id="confetti" class="confetti" aria-hidden="true"></div>
 
 <script type="module" src="/src/main.js"></script>
 </body>

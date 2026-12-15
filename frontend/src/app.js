@@ -49,6 +49,7 @@ function panel(name) {
   for (const p of PANELS) el(`panel-${p}`).classList.toggle('hidden', p !== name)
   // An error belongs to the page it came up on.
   el('error-box').classList.add('hidden')
+  el('confetti').innerHTML = ''
   window.scrollTo(0, 0)
 }
 
@@ -257,12 +258,25 @@ function ring(i, kind) {
   }
 }
 
+/** How many pieces of paper fall when a puzzle is finished, and how many colours they take in turn. */
+export const PIECES = 60
+export const TINTS = 8
+
 function tell() {
   const all = current.spots.length
   el('dots').innerHTML = current.spots.map((_, i) => `<span class="dot${i < found.size ? ' on' : ''}"></span>`).join('')
-  if (shown) el('status').textContent = 'Here they all are.'
-  else if (found.size === all) el('status').textContent = `You found all ${all}!`
-  else el('status').textContent = `${found.size} of ${all} found`
+  el('status').textContent = shown ? 'Here they all are.' : `${found.size} of ${all} found`
+  // Found, not shown: only the player's own finds are cheered.
+  const done = !shown && found.size === all
+  el('done-sub').textContent = `All ${all} differences. Well done!`
+  el('done').classList.toggle('hidden', !done)
+  if (!done) el('confetti').innerHTML = ''
+}
+
+/** Drops paper over the page. Spread by the piece's number, not by chance: across the page, a few at a time. */
+function paper() {
+  el('confetti').innerHTML = Array.from({ length: PIECES }, (_, i) =>
+    `<i data-tint="${i % TINTS}" style="left:${(i * 37) % 100}%;animation-delay:${(i % 12) * 70}ms;animation-duration:${1800 + (i % 7) * 220}ms"></i>`).join('')
 }
 
 function restart() {
@@ -294,7 +308,9 @@ function tap(e) {
   if (i >= 0) {
     found.add(i)
     ring(i, '')
-    return tell()
+    tell()
+    if (found.size === current.spots.length) paper()
+    return
   }
   const mark = document.createElement('span')
   mark.className = 'miss'
@@ -363,10 +379,12 @@ export async function start() {
     if (puzzle) show(puzzle)
   })
   for (const pic of pics()) pic.addEventListener('click', tap)
-  el('btn-more').addEventListener('click', async () => {
-    await ask()
-    await home()
-  })
+  for (const id of ['btn-more', 'btn-again']) {
+    el(id).addEventListener('click', async () => {
+      await ask()
+      await home()
+    })
+  }
   el('btn-restart').addEventListener('click', restart)
   el('btn-reveal').addEventListener('click', reveal)
   el('btn-print').addEventListener('click', () => window.print())

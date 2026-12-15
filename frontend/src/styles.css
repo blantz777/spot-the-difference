@@ -136,6 +136,42 @@ input.other { margin-top: 12px; }
 @keyframes fade { to { opacity: 0; transform: translate(-50%, -90%); } }
 .btn-danger { color: #a33a2a; }
 
+/* ── The last difference found ── */
+.done {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  background: #e6f3df; border: 1px solid #8fc07f; color: #24591d;
+  border-radius: 14px; padding: 14px 16px; margin: 0 0 16px;
+  animation: arrive .45s cubic-bezier(.2,1.4,.4,1);
+}
+.done-emoji { font-size: 34px; line-height: 1; }
+.done-text  { flex: 1; min-width: 150px; }
+.done-title { font-family: 'Newsreader', serif; font-size: 24px; font-weight: 600; line-height: 1.2; }
+.done-sub   { font-size: 14px; margin-top: 2px; }
+.done .btn  { margin-left: 0; }
+.confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 10; }
+.confetti i {
+  position: absolute; top: -16px; width: 9px; height: 15px; border-radius: 2px;
+  background: var(--paper, var(--accent)); opacity: 0; animation: fall linear forwards;
+}
+.confetti [data-tint="0"] { --paper: #9a4a2c; }
+.confetti [data-tint="1"] { --paper: #235f93; }
+.confetti [data-tint="2"] { --paper: #2f6f27; }
+.confetti [data-tint="3"] { --paper: #c79a00; }
+.confetti [data-tint="4"] { --paper: #6a3fa0; }
+.confetti [data-tint="5"] { --paper: #17695f; }
+.confetti [data-tint="6"] { --paper: #a02c62; }
+.confetti [data-tint="7"] { --paper: #4a4a4a; }
+@keyframes arrive { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes fall {
+  0%   { opacity: 1; transform: translateY(0) rotate(0); }
+  85%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(105vh) rotate(720deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .confetti { display: none; }
+  .done { animation: none; }
+}
+
 /* ── The wall ── */
 .wall-title { font-family: 'Newsreader', serif; font-size: 22px; font-weight: 500; margin: 40px 0 12px; }
 .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; align-items: start; }
@@ -151,7 +187,7 @@ input.other { margin-top: 12px; }
 /* ── On paper: the two pictures, one above the other, nothing found ── */
 @media print {
   body { background: #fff; }
-  .header, .action-row, .error-box, .score, #how { display: none !important; }
+  .header, .action-row, .error-box, .score, #how, #done, .confetti { display: none !important; }
   .body { padding: 0; max-width: none; }
   .pair { grid-template-columns: 1fr; gap: 10px; max-width: 16cm; margin: 0 auto; }
   .pic { border: 1px solid #000; border-radius: 0; box-shadow: none; break-inside: avoid; }
