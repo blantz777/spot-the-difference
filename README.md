@@ -1,5 +1,7 @@
 # Spot the Difference
 
+![Today's puzzle, At the playground: two pictures side by side, two of the four differences found and ringed in both](docs/puzzle.jpg)
+
 Two pictures that look the same, with a few things changed in the second. A new puzzle is painted
 every day; tap a difference in either picture to ring it, or print the pair.
 
@@ -48,6 +50,8 @@ an outside visitor: no form, 403 on making and deleting. Apache's `mod_proxy` ad
 default; a proxy that strips it would open making to everyone.
 
 ## The page
+
+![At home: the puzzles to play, and the form to have one painted now, with eight scenes and three levels](docs/home.jpg)
 
 - Opens on today's puzzle; "More puzzles" lists the earlier days and the ones made at home. A
   puzzle's address (`?p=<id>`) brings it back.
