@@ -1,6 +1,6 @@
 // Spot the Difference's page: today's puzzle (tap a difference in either picture), the puzzles of
-// earlier days, and at home a form to have one painted now and the wait while it is.
-// Everyone plays every puzzle; only the home network makes or deletes one.
+// earlier days, and for the owner a form to have one painted now and the wait while it is.
+// Everyone plays every puzzle; only the owner (a browser on the app's own machine) makes or deletes one.
 
 const PANELS = ['home', 'working', 'puzzle']
 const PENDING_KEY = 'spotdifference.pending'
@@ -111,7 +111,7 @@ function note() {
     : 'Today’s puzzle is being painted. Here are the earlier ones.'
 }
 
-/** The list of puzzles; at home with the form to make one. */
+/** The list of puzzles; for the owner with the form to make one. */
 function home() {
   run++
   rest()
@@ -292,7 +292,7 @@ function show(puzzle) {
   el('img-second').src = api(`api/puzzles/${puzzle.id}/second`)
   el('puzzle-title').textContent = puzzle.title
   el('puzzle-day').textContent = `${kind(puzzle)} · ${puzzle.spots.length} differences`
-  // Only the home network deletes a puzzle; everyone may play it.
+  // Only the owner deletes a puzzle; everyone may play it.
   el('btn-delete').classList.toggle('hidden', !puzzle.mine)
   restart()
   address(puzzle.id)
@@ -394,7 +394,7 @@ export async function start() {
     if (!res.ok) throw new Error()
     const choices = await res.json()
     levels = choices.levels
-    // Only the home network has puzzles painted on the spot.
+    // Only the owner has puzzles painted on the spot.
     el('puzzle-form').classList.toggle('hidden', !choices.make)
     el('title').maxLength = choices.limits.title
     el('scenes').innerHTML = choices.scenes.map(s => `

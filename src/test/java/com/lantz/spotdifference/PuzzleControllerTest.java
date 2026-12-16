@@ -37,7 +37,8 @@ class PuzzleControllerTest {
 
   @BeforeEach
   void setUp() {
-    // Through the reverse proxy a request names who it came for; one from the home network doesn't.
+    // The owner asks from this machine itself (the mock's 127.0.0.1); through the reverse proxy a
+    // request names who it came for.
     away.addHeader("X-Forwarded-For", "203.0.113.7");
     store = new PuzzleStore(dir);
     controller =
@@ -114,6 +115,24 @@ class PuzzleControllerTest {
     verify(jobs).submit(asked.capture(), any(), any());
     assertThat(asked.getValue().title()).isEmpty();
     assertThat(asked.getValue().daily()).isFalse();
+  }
+
+  @Test
+  void anotherMachineAtHomeIsAVisitorToo() throws Exception {
+    // No proxy header, but not this machine either (cluster-build#44).
+    final MockHttpServletRequest neighbour = new MockHttpServletRequest();
+    neighbour.setRemoteAddr("192.0.2.5");
+    assertThat(controller.choices(neighbour).get("make")).isEqualTo(false);
+    assertThat(
+            controller
+                .make(new PuzzleController.Ask("sea", "hard", ""), neighbour)
+                .getStatusCode()
+                .value())
+        .isEqualTo(403);
+    verify(jobs, never()).submit(any(), any(), any());
+    store.save(Samples.puzzle(Samples.ID, "Ours"), FIRST, SECOND);
+    assertThat(controller.delete(Samples.ID, neighbour).getStatusCode().value()).isEqualTo(403);
+    assertThat(store.find(Samples.ID)).isPresent();
   }
 
   @Test
@@ -266,7 +285,7 @@ class PuzzleControllerTest {
   }
 
   @Test
-  void onlyTheHomeNetworkDeletesAPuzzle() throws Exception {
+  void onlyTheOwnerDeletesAPuzzle() throws Exception {
     assertThat(controller.delete(Samples.ID, home).getStatusCode().value()).isEqualTo(404);
     store.save(Samples.puzzle(Samples.ID, "Ours"), FIRST, SECOND);
     assertThat(controller.delete(Samples.ID, away).getStatusCode().value()).isEqualTo(403);

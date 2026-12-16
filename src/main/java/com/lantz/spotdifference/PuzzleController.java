@@ -26,11 +26,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * The page's API: today's puzzle, the puzzles kept, and for the home network making one by hand.
+ * The page's API: today's puzzle, the puzzles kept, and for the owner making one by hand.
  *
- * <p>There is no sign-in. A request that did not come through the reverse proxy (no {@code
- * X-Forwarded-For}) is from the home network: it may make and delete puzzles. Everyone plays
- * everything.
+ * <p>There is no sign-in. A request from the machine the app runs on ({@code HomeNetwork.direct})
+ * is the owner's: it may make and delete puzzles. Everyone plays everything.
  */
 @RestController
 @RequestMapping("/api")
@@ -108,7 +107,7 @@ public class PuzzleController {
   }
 
   /**
-   * Starts a puzzle made by hand. Only the home network may: each takes the painter for minutes.
+   * Starts a puzzle made by hand. Only the owner may: each takes the painter for minutes.
    *
    * @param ask the scene, the level and a title
    * @return 202 with the puzzle's id; 400 with a sentence saying what is wrong; 403 from outside
@@ -209,7 +208,7 @@ public class PuzzleController {
     return picture(store.second(id));
   }
 
-  /** Removes a puzzle. The home network may; anyone else gets 403. */
+  /** Removes a puzzle. The owner may; anyone else gets 403. */
   @DeleteMapping("/puzzles/{id}")
   public ResponseEntity<Void> delete(
       @PathVariable final String id, final HttpServletRequest request) throws IOException {

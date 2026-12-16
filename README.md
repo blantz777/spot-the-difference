@@ -46,16 +46,17 @@ not has it painted: the date picks the scene (day number mod 8) and the level (m
 try moves on to the next scene, four tries a day. The newest `daily-kept` (60) days are kept.
 The date is this machine's own.
 
-Someone on the home network can also have a puzzle painted now ("Make one now": scene, level,
-title) and delete puzzles. A request with `X-Forwarded-For` came through the reverse proxy and is
-an outside visitor: no form, 403 on making and deleting. Apache's `mod_proxy` adds that header by
-default; a proxy that strips it would open making to everyone.
+The owner can also have a puzzle painted now ("Make one now": scene, level, title) and delete
+puzzles. The owner is a request from defiant itself: a browser there, or a tunnel to it
+(`ssh -L 8094:localhost:8094 defiant`, then `http://localhost:8094/`). Everyone else, through the
+reverse proxy or from another machine on the home network, is a visitor: no form, 403 on making
+and deleting (cluster-build#44).
 
 ## The page
 
 ![At home: the puzzles to play, and the form to have one painted now, with eight scenes and three levels](docs/home.jpg)
 
-- Opens on today's puzzle; "More puzzles" lists the earlier days and the ones made at home. A
+- Opens on today's puzzle; "More puzzles" lists the earlier days and the ones the owner had made. A
   puzzle's address (`?p=<id>`) brings it back.
 - A tap inside a difference's ring (a little slack around it) rings it in both pictures; a tap
   elsewhere shows a cross for a moment. Start over, Show me (the rest, dashed), Print (both
