@@ -38,6 +38,8 @@ dependencies {
 
 appConventions {
     coverageExcludes = ['**/SpotTheDifferenceApplication.class']
+    // The image's heap ceiling, the same as run.sh's (cluster-build#47, #56).
+    containerJvmFlags = ['-Xmx384m', '-XX:+ExitOnOutOfMemoryError']
 }
 
 // ── Spot the Difference page (frontend/) ──────────────────────────────────────────────────────────────────────────────
