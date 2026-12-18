@@ -1,4 +1,7 @@
 #!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Brian Lantz
+
 # Starts the Spot the Difference in the foreground (launchd supervises it:
 # deploy/com.lantz.spot-the-difference.plist). Runs the jar next to this script (deployed: ~/ai-env/spot-the-difference)
 # or build/libs (dev).

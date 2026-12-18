@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Brian Lantz
+
 // Spot the Difference's page: today's puzzle (tap a difference in either picture), the puzzles of
 // earlier days, and for the owner a form to have one painted now and the wait while it is.
 // Everyone plays every puzzle; only the owner (a browser on the app's own machine) makes or deletes one.

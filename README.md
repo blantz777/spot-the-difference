@@ -93,3 +93,7 @@ and smoke-tests it).
 - GitHub mirror; installing the new Prometheus and Alloy entries on mini3 and defiant.
 - Hard does not always reach eight differences; the any-scene extras are untried.
 - More scenes; a scene of the visitor's own words.
+
+## Licence
+
+This project is licensed under the GNU General Public License, version 3 or later (GPL-3.0-or-later). See [LICENSE](LICENSE).
