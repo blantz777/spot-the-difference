@@ -8,7 +8,7 @@ every day; tap a difference in either picture to ring it, or print the pair.
 **Try it: [www.blantz.net/spot](https://www.blantz.net/spot/)**
 
 Status: built 2026-12-14; in Forgejo, CI and cluster-build the same day, under launchd on defiant
-(`com.lantz.spot-the-difference`) and public at `https://www.blantz.net/spot/` since 2026-12-15; port 8094.
+(`com.lantz.spot-the-difference`) and public at `https://www.blantz.net/spot/` since 2026-12-15; port 8094; a container on `mini1` since 2026-12-17.
 
 ## How a puzzle is made
 
@@ -47,8 +47,9 @@ try moves on to the next scene, four tries a day. The newest `daily-kept` (60) d
 The date is this machine's own.
 
 The owner can also have a puzzle painted now ("Make one now": scene, level, title) and delete
-puzzles. The owner is a request from defiant itself: a browser there, or a tunnel to it
-(`ssh -L 8094:localhost:8094 defiant`, then `http://localhost:8094/`). Everyone else, through the
+puzzles. The owner is defiant: open `http://10.0.1.252:8094/` in a browser there (the app runs on
+`mini1` since 2026-12-17, and defiant counts as the owner through `cluster.web.trusted`,
+cluster-build#69). Everyone else, through the
 reverse proxy or from another machine on the home network, is a visitor: no form, 403 on making
 and deleting (cluster-build#44).
 
@@ -84,9 +85,7 @@ and deleting (cluster-build#44).
 Settings are `spot-the-difference.*` in `application.properties`; puzzles are folders in
 `~/ai-env/spot-the-difference/puzzles` (`puzzle.json`, `first.jpg`, `second.jpg`). The art server
 paints one picture at a time for Music Maker, Poster Maker and this app alike, so a puzzle being
-painted makes their pictures wait. `run.sh`, `restart.sh`, `deploy.sh` and the plist in `deploy/`
-are as in the other apps (`deploy.sh` checks, builds, puts the jar in `~/ai-env/spot-the-difference`
-and smoke-tests it).
+painted makes their pictures wait. `run.sh` runs it locally. A container on `mini1` since 2026-12-17 (cluster-build#56): `cluster-build/ops/container-deploy.sh spot-the-difference` checks, builds the image if it isn't in the registry, starts it and smoke-tests it (`smoke.sh spot-the-difference`); `--rollback` goes back one image, `--list` shows them. The stack is `cluster-build/ops/containers/mini1/spot-the-difference/compose.yml`. The original on defiant is stopped; its `deploy.sh`, `restart.sh` and `deploy/` plist stay only until the week-later clean-up, and `deploy.sh` no longer works.
 
 ## Not done
 
