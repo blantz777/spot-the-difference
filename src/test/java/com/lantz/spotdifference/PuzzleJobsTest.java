@@ -32,7 +32,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 
 class PuzzleJobsTest {
 
@@ -123,6 +126,17 @@ class PuzzleJobsTest {
     assertThat(second.getRGB(35, 110) & 0xff).isGreaterThan(0xd0);
     assertThat(second.getRGB(135, 110) & 0xff).isLessThan(0x20);
     assertThat(second.getRGB(235, 190) & 0xff).isLessThan(0x20);
+  }
+
+  @Test
+  @ExtendWith(OutputCaptureExtension.class)
+  void theLogSaysHowLongAPuzzleTook(final CapturedOutput output) throws Exception {
+    when(art.scene(any(), anyInt())).thenReturn(PAINTED);
+    when(art.changed(any(), any(), anyInt())).thenReturn(changedAt(0, 1), changedAt(3, 4));
+    jobs(new PuzzleStore(dir)).submit(ASKED, FARM, Level.EASY);
+    // Seconds since the puzzle was started, not a clock's reading.
+    assertThat(output.getOut())
+        .containsPattern("\\(farm, easy\\): 4 differences from 2 changes in \\d{1,2} s\\b");
   }
 
   @Test

@@ -122,7 +122,6 @@ final class Assembly {
     for (int i = 0; i < soft.length; i++) {
       // Fully the changed picture inside the patch, fading out across its edge.
       final int alpha = Math.min(OPAQUE, soft[i] * 2);
-      if (alpha == 0) continue;
       int mixed = 0;
       for (final int shift : CHANNELS) {
         final int from = second[i] >> shift & 0xff;

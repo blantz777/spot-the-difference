@@ -97,13 +97,15 @@ public class PuzzleStore {
 
   /** Every kept puzzle, newest first. */
   public List<Puzzle> all() {
-    if (!Files.isDirectory(dir)) return List.of();
     try (Stream<Path> folders = Files.list(dir)) {
       return folders
           .map(f -> read(f.resolve(JSON)))
           .flatMap(Optional::stream)
           .sorted(Comparator.comparing(Puzzle::created).reversed())
           .toList();
+    } catch (NoSuchFileException e) {
+      // No puzzle was kept yet.
+      return List.of();
     } catch (IOException e) {
       log.warn("PuzzleStore: can't list {} -- {}", dir, e.toString());
       return List.of();

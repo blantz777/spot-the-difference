@@ -106,6 +106,25 @@ class PuzzleStoreTest {
   }
 
   @Test
+  void onlyAnIdNamesAPuzzlesFolder() throws IOException {
+    // A puzzle kept beside the puzzles' folder, where a made-up id would point.
+    new PuzzleStore(dir.resolve("other"))
+        .save(Samples.puzzle(Samples.ID, "T"), new byte[] {1}, new byte[] {2});
+    Files.createDirectories(dir.resolve("puzzles"));
+    assertThat(dir.resolve("puzzles").resolve("../other/" + Samples.ID).resolve("puzzle.json"))
+        .exists();
+    assertThat(store().find("../other/" + Samples.ID)).isEmpty();
+  }
+
+  @Test
+  void picturesWithoutTheirPuzzleAreNoPictures() throws IOException {
+    store().save(Samples.puzzle(Samples.ID, "T"), new byte[] {1}, new byte[] {2});
+    Files.delete(dir.resolve("puzzles").resolve(Samples.ID).resolve("puzzle.json"));
+    assertThat(store().first(Samples.ID)).isEmpty();
+    assertThat(store().second(Samples.ID)).isEmpty();
+  }
+
+  @Test
   void aFolderThatIsAFileListsNothing() throws IOException {
     Files.writeString(dir.resolve("puzzles"), "a file");
     assertThat(store().all()).isEmpty();

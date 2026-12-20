@@ -20,7 +20,9 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.util.Random;
 import javax.imageio.ImageIO;
 import org.junit.jupiter.api.Test;
 
@@ -56,5 +58,17 @@ class PicturesTest {
     assertThat(read.getRGB(150, 120) & 0xff).isBetween(0x10, 0x18);
     // At this quality a flat scene is small, and smaller than the same picture at full quality.
     assertThat(jpeg.length).isBetween(500, 3500);
+  }
+
+  @Test
+  void writesAtABetterQualityThanJavasOwn() throws IOException {
+    final BufferedImage noisy = new BufferedImage(64, 64, BufferedImage.TYPE_INT_RGB);
+    final Random random = new Random(1);
+    for (int y = 0; y < 64; y++) {
+      for (int x = 0; x < 64; x++) noisy.setRGB(x, y, random.nextInt(0x1000000));
+    }
+    final ByteArrayOutputStream usual = new ByteArrayOutputStream();
+    ImageIO.write(noisy, "jpg", usual);
+    assertThat(Pictures.jpeg(noisy).length).isGreaterThan(usual.size() * 5 / 4);
   }
 }

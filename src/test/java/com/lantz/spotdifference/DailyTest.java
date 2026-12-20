@@ -39,6 +39,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.mockito.ArgumentCaptor;
 
 class DailyTest {
 
@@ -97,6 +98,25 @@ class DailyTest {
             Scenes.find("beach").orElseThrow(),
             Level.HARD);
     verify(jobs).forget("");
+  }
+
+  @Test
+  void aPuzzleOfAnotherDayIsNotTodays() throws IOException {
+    store.save(Samples.daily(Samples.OTHER, "2026-12-13"), JPEG, JPEG);
+    assertThat(daily.today()).isEmpty();
+    final Puzzle todays = Samples.daily(Samples.ID, "2026-12-14");
+    store.save(todays, JPEG, JPEG);
+    assertThat(daily.today()).contains(todays);
+  }
+
+  @Test
+  void theAppsOwnDailyGivesEachPuzzleAnIdOfItsOwn() {
+    final Daily real = new Daily(jobs, store, Samples.props("http://x", dir.toString()));
+    real.check();
+    final ArgumentCaptor<Puzzle> asked = ArgumentCaptor.forClass(Puzzle.class);
+    verify(jobs).submit(asked.capture(), any(), any());
+    assertThat(asked.getValue().id()).matches("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}");
+    assertThat(store.find(asked.getValue().id())).isEmpty();
   }
 
   @Test

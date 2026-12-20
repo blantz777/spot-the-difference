@@ -134,6 +134,61 @@ class DifferencesTest {
     assertThat(patch.mask()[120 * Samples.W + 150]).isZero();
   }
 
+  /** The patches of a plain picture with one light rectangle painted into it at (20, 20). */
+  private static List<Differences.Patch> found(
+      final int w, final int h, final int width, final int height, final double smallest) {
+    final BufferedImage plain = Samples.plain(w, h);
+    return Differences.find(
+        Samples.pixels(plain),
+        Samples.pixels(Samples.with(plain, 20, 20, width, height)),
+        w,
+        h,
+        smallest);
+  }
+
+  @Test
+  void numbersAGroupReachedOnlyByGoingUp() {
+    final int[] mask = {
+      1, 0, 1,
+      1, 1, 1
+    };
+    final int[] labels = new int[6];
+    assertThat(Differences.label(mask, 3, 2, labels)).isEqualTo(1);
+    assertThat(labels).containsExactly(mask);
+  }
+
+  @Test
+  void exactlyAsMuchChangeAsAllowedIsStillAChange() {
+    // A rectangle changes its pixels and two more to each side, less eight at each corner:
+    // 28 x 44 - 32 is 1,200 of 10,000 pixels, which is TOO_MUCH to the pixel.
+    assertThat(found(100, 100, 24, 40, 0))
+        .hasSize(1)
+        .first()
+        .extracting(Differences.Patch::pixels)
+        .isEqualTo(1200);
+    assertThat(found(100, 100, 25, 40, 0)).isEmpty();
+  }
+
+  @Test
+  void aPatchExactlyAsSmallWideOrTallAsAllowedIsKept() {
+    // 784 changed pixels of 128 x 64.
+    assertThat(found(128, 64, 30, 20, 784 / 8192.0)).hasSize(1);
+    assertThat(found(128, 64, 30, 20, 785 / 8192.0)).isEmpty();
+    // 90 of 200 pixels wide is WIDEST, 88 of 160 tall is TALLEST.
+    assertThat(found(200, 160, 86, 10, 0))
+        .hasSize(1)
+        .first()
+        .extracting(Differences.Patch::width)
+        .isEqualTo(90);
+    assertThat(found(200, 160, 87, 10, 0)).isEmpty();
+    assertThat(found(200, 160, 10, 84, 0))
+        .hasSize(1)
+        .first()
+        .extracting(Differences.Patch::height)
+        .isEqualTo(88);
+    assertThat(found(200, 160, 10, 85, 0)).isEmpty();
+  }
+
   @Test
   void nothingChangedIsNoPatch() {
     assertThat(find(Samples.scene(), 0)).isEmpty();

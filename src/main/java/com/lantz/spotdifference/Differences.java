@@ -247,7 +247,7 @@ final class Differences {
         final int x = i % w;
         if (x > 0) join(mask, labels, i - 1, groups, todo);
         if (x < w - 1) join(mask, labels, i + 1, groups, todo);
-        if (i >= w) join(mask, labels, i - w, groups, todo);
+        if (i / w > 0) join(mask, labels, i - w, groups, todo);
         if (i < w * (h - 1)) join(mask, labels, i + w, groups, todo);
       }
     }
