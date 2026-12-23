@@ -8,7 +8,7 @@ every day; tap a difference in either picture to ring it, or print the pair.
 **Try it: [www.blantz.net/spot](https://www.blantz.net/spot/)**
 
 Status: built 2026-12-14; in Forgejo, CI and cluster-build the same day, under launchd on defiant
-(`com.lantz.spot-the-difference`) and public at `https://www.blantz.net/spot/` since 2026-12-15; port 8094; a container on `mini1` since 2026-12-17.
+(`net.blantz.spot-the-difference`) and public at `https://www.blantz.net/spot/` since 2026-12-15; port 8094; a container on `mini1` since 2026-12-17.
 
 ## How a puzzle is made
 

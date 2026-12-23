@@ -8,16 +8,16 @@
 
   Install (once):
     mkdir -p ~/ai-env/spot-the-difference && ~/git/ai/spot-the-difference/deploy.sh    (or copy the jar + run.sh there by hand)
-    sudo cp ~/git/ai/spot-the-difference/deploy/com.lantz.spot-the-difference.plist /Library/LaunchDaemons/
-    sudo chown root:wheel /Library/LaunchDaemons/com.lantz.spot-the-difference.plist
-    sudo chmod 644 /Library/LaunchDaemons/com.lantz.spot-the-difference.plist
-    sudo launchctl bootstrap system /Library/LaunchDaemons/com.lantz.spot-the-difference.plist
-  Restart: ~/git/ai/spot-the-difference/restart.sh   Stop / uninstall: sudo launchctl bootout system/com.lantz.spot-the-difference
+    sudo cp ~/git/ai/spot-the-difference/deploy/net.blantz.spot-the-difference.plist /Library/LaunchDaemons/
+    sudo chown root:wheel /Library/LaunchDaemons/net.blantz.spot-the-difference.plist
+    sudo chmod 644 /Library/LaunchDaemons/net.blantz.spot-the-difference.plist
+    sudo launchctl bootstrap system /Library/LaunchDaemons/net.blantz.spot-the-difference.plist
+  Restart: ~/git/ai/spot-the-difference/restart.sh   Stop / uninstall: sudo launchctl bootout system/net.blantz.spot-the-difference
 -->
 <plist version="1.0">
 <dict>
   <key>Label</key>
-  <string>com.lantz.spot-the-difference</string>
+  <string>net.blantz.spot-the-difference</string>
 
   <key>UserName</key>
   <string>brian</string>
