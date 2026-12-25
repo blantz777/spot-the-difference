@@ -148,6 +148,8 @@ input.other { margin-top: 12px; }
 .done-title { font-family: 'Newsreader', serif; font-size: 24px; font-weight: 600; line-height: 1.2; }
 .done-sub   { font-size: 14px; margin-top: 2px; }
 .done .btn  { margin-left: 0; }
+/* The one at the foot sits between the pictures and the buttons */
+#done-foot  { margin: 16px 0 0; }
 .confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 10; }
 .confetti i {
   position: absolute; top: -16px; width: 9px; height: 15px; border-radius: 2px;
@@ -187,7 +189,7 @@ input.other { margin-top: 12px; }
 /* ── On paper: the two pictures, one above the other, nothing found ── */
 @media print {
   body { background: #fff; }
-  .header, .action-row, .error-box, .score, #how, #done, .confetti { display: none !important; }
+  .header, .action-row, .error-box, .score, #how, .done, .confetti { display: none !important; }
   .body { padding: 0; max-width: none; }
   .pair { grid-template-columns: 1fr; gap: 10px; max-width: 16cm; margin: 0 auto; }
   .pic { border: 1px solid #000; border-radius: 0; box-shadow: none; break-inside: avoid; }

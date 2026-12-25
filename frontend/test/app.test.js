@@ -90,10 +90,16 @@ describe('today’s puzzle', () => {
     const { app } = await boot({ 'GET /api/today': reply(TODAY) })
     tap('pic-second', 0.25, 0.5)
     expect(visible('done')).toBe(false)
+    expect(visible('done-foot')).toBe(false)
     expect($('confetti').children).toHaveLength(0)
     tap('pic-first', 0.8, 0.8)
     expect(visible('done')).toBe(true)
     expect(text('done-sub')).toBe('All 2 differences. Well done!')
+    // The same again at the foot, between the pictures and the buttons
+    expect(visible('done-foot')).toBe(true)
+    expect(text('done-foot-sub')).toBe('All 2 differences. Well done!')
+    expect($('done-foot').previousElementSibling.id).toBe('how')
+    expect($('done-foot').nextElementSibling.className).toBe('action-row')
     const pieces = [...$('confetti').children]
     expect([app.PIECES, app.TINTS]).toEqual([60, 8])
     expect(pieces).toHaveLength(60)
@@ -108,6 +114,7 @@ describe('today’s puzzle', () => {
 
     $('btn-restart').click()
     expect(visible('done')).toBe(false)
+    expect(visible('done-foot')).toBe(false)
     expect($('confetti').children).toHaveLength(0)
   })
 
@@ -116,6 +123,7 @@ describe('today’s puzzle', () => {
     tap('pic-first', 0.25, 0.5)
     $('btn-reveal').click()
     expect(visible('done')).toBe(false)
+    expect(visible('done-foot')).toBe(false)
     expect($('confetti').children).toHaveLength(0)
   })
 

@@ -271,8 +271,11 @@ function tell() {
   el('status').textContent = shown ? 'Here they all are.' : `${found.size} of ${all} found`
   // Found, not shown: only the player's own finds are cheered.
   const done = !shown && found.size === all
-  el('done-sub').textContent = `All ${all} differences. Well done!`
-  el('done').classList.toggle('hidden', !done)
+  // Said above the pictures, and again below them, over the buttons.
+  for (const id of ['done', 'done-foot']) {
+    el(`${id}-sub`).textContent = `All ${all} differences. Well done!`
+    el(id).classList.toggle('hidden', !done)
+  }
   if (!done) el('confetti').innerHTML = ''
 }
 
