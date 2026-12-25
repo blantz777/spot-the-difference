@@ -57,7 +57,7 @@ and deleting (cluster-build#44).
 
 ## The page
 
-![At home: the puzzles to play, and the form to have one painted now, with eight scenes and three levels](docs/home.jpg)
+![At home: the puzzles to play, and the form to have one painted now, with 38 scenes and three levels](docs/home.jpg)
 
 - Opens on today's puzzle; "More puzzles" lists the earlier days and the ones the owner had made. A
   puzzle's address (`?p=<id>`) brings it back.
