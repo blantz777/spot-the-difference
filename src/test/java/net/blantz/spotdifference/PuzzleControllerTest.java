@@ -86,7 +86,7 @@ class PuzzleControllerTest {
     final Map<String, Object> choices = controller.choices(home);
     assertThat(choices).containsOnlyKeys("scenes", "levels", "limits", "make");
     assertThat((List<Object>) choices.get("scenes"))
-        .hasSize(8)
+        .hasSize(38)
         .startsWith(Map.of("id", "farm", "label", "On the farm", "emoji", "🚜"));
     assertThat((List<Object>) choices.get("levels"))
         .containsExactly(

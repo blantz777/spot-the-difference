@@ -13,8 +13,10 @@ Status: built 2026-12-14; in Forgejo, CI and cluster-build the same day, under l
 ## How a puzzle is made
 
 1. The scene is painted once (`ArtClient.scene`: the router's `/v1/images/art`, kind `slide`,
-   Z-Image Turbo, about 50 s). There are eight scenes (`Scenes`: farm, beach, playground, space,
-   sea, toy shop, garden, snow), each a fixed description with twelve changes that suit it.
+   Z-Image Turbo, about 50 s). There are 38 scenes (`Scenes`: farm, beach, playground, space,
+   sea, toy shop, garden, snow, and thirty more since 2026-12-25, from jungle to spooky night),
+   each a fixed description with twelve changes that suit it. Their number is no multiple of
+   three, so a scene comes round at every level.
 2. For one change at a time the painter is shown the scene and asked to paint it again with only
    that changed (`ArtClient.changed`: kind `poster`, FLUX.2 klein 4B, about 28 s). The painter
    never keeps the rest exactly, so its picture is not used as it is.
@@ -42,7 +44,7 @@ A puzzle takes 3 to 8 minutes, which is why there is one a day and not one per v
 ## A puzzle a day
 
 `Daily` looks every five minutes (first 20 s after start) whether today's puzzle is there, and if
-not has it painted: the date picks the scene (day number mod 8) and the level (mod 3). A failed
+not has it painted: the date picks the scene (day number mod 38, the number of scenes) and the level (mod 3). A failed
 try moves on to the next scene, four tries a day. The newest `daily-kept` (60) days are kept.
 The date is this machine's own.
 
@@ -91,7 +93,9 @@ painted makes their pictures wait. `run.sh` runs it locally. A container on `min
 
 - GitHub mirror; installing the new Prometheus and Alloy entries on mini3 and defiant.
 - Hard does not always reach eight differences; the any-scene extras are untried.
-- More scenes; a scene of the visitor's own words.
+- A scene of the visitor's own words. The thirty scenes added 2026-12-25 are tried only as
+  their days come: one whose changes the painter does not make fails, and the day moves on to
+  the next scene.
 
 ## Licence
 

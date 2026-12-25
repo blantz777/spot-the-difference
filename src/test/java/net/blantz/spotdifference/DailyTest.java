@@ -91,11 +91,11 @@ class DailyTest {
     assertThat(daily.painting()).isEmpty();
 
     daily.check();
-    // The date picks the scene and the level: day 20801 is the second scene and the third level.
+    // The date picks the scene and the level: day 20801 is the sixteenth scene and the third level.
     verify(jobs)
         .submit(
-            new Puzzle("id-1", "beach", "hard", "", "2026-12-14", List.of(), Samples.NOW),
-            Scenes.find("beach").orElseThrow(),
+            new Puzzle("id-1", "picnic", "hard", "", "2026-12-14", List.of(), Samples.NOW),
+            Scenes.find("picnic").orElseThrow(),
             Level.HARD);
     verify(jobs).forget("");
   }
@@ -138,10 +138,9 @@ class DailyTest {
     assertThat(daily.painting()).isEmpty();
     for (int i = 0; i < 6; i++) daily.check();
     verify(jobs).forget("id-1");
-    verify(jobs)
-        .submit(puzzle("id-2", "playground"), Scenes.find("playground").orElseThrow(), Level.HARD);
-    verify(jobs).submit(puzzle("id-3", "space"), Scenes.find("space").orElseThrow(), Level.HARD);
-    verify(jobs).submit(puzzle("id-4", "sea"), Scenes.find("sea").orElseThrow(), Level.HARD);
+    verify(jobs).submit(puzzle("id-2", "ice"), Scenes.find("ice").orElseThrow(), Level.HARD);
+    verify(jobs).submit(puzzle("id-3", "circus"), Scenes.find("circus").orElseThrow(), Level.HARD);
+    verify(jobs).submit(puzzle("id-4", "desert"), Scenes.find("desert").orElseThrow(), Level.HARD);
     verify(jobs, times(Daily.TRIES)).submit(any(), any(), any());
     assertThat(made.get()).isEqualTo(4);
   }
@@ -166,17 +165,17 @@ class DailyTest {
     daily.check();
     verify(jobs)
         .submit(
-            new Puzzle("id-5", "playground", "easy", "", "2026-12-15", List.of(), now.get()),
-            Scenes.find("playground").orElseThrow(),
+            new Puzzle("id-5", "ice", "easy", "", "2026-12-15", List.of(), now.get()),
+            Scenes.find("ice").orElseThrow(),
             Level.EASY);
-    // The day before the scenes begin again from the first.
-    now.set(Instant.parse("2026-12-21T03:00:00Z"));
+    // The day the scenes begin again from the first.
+    now.set(Instant.parse("2027-01-06T03:00:00Z"));
     daily.check();
     verify(jobs)
         .submit(
-            new Puzzle("id-6", "farm", "easy", "", "2026-12-21", List.of(), now.get()),
+            new Puzzle("id-6", "farm", "medium", "", "2027-01-06", List.of(), now.get()),
             Scenes.find("farm").orElseThrow(),
-            Level.EASY);
+            Level.MEDIUM);
   }
 
   @Test

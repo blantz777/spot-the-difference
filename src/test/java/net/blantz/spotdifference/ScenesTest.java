@@ -23,11 +23,17 @@ import org.junit.jupiter.api.Test;
 class ScenesTest {
 
   @Test
-  void offersEightScenesEachWithTwelveChanges() {
-    assertThat(Scenes.all()).hasSize(8);
+  void offersThirtyEightScenesEachWithTwelveChanges() {
+    // Not a multiple of three, the number of levels: a scene then comes round at every level.
+    assertThat(Scenes.all()).hasSize(38);
     assertThat(Scenes.all().stream().map(Scene::id))
-        .containsExactly("farm", "beach", "playground", "space", "sea", "toys", "garden", "winter");
+        .doesNotHaveDuplicates()
+        .startsWith("farm", "beach", "playground", "space", "sea", "toys", "garden", "winter")
+        .endsWith("art", "spooky");
+    assertThat(Scenes.all().stream().map(Scene::label)).doesNotHaveDuplicates();
+    assertThat(Scenes.all().stream().map(Scene::prompt)).doesNotHaveDuplicates();
     for (final Scene scene : Scenes.all()) {
+      assertThat(scene.id()).matches("[a-z]+");
       assertThat(scene.label()).isNotBlank();
       assertThat(scene.emoji()).isNotBlank();
       assertThat(scene.prompt()).endsWith(".");
