@@ -296,7 +296,7 @@ final class Scenes {
                   + " standing in the water, a turtle on a log, a yellow sun.",
               List.of(
                   "the frog is gone from the lily pad.",
-                  "the swan is black instead of white.",
+                  "the swan is pink instead of white.",
                   "the dragonfly is red instead of blue.",
                   "the water lily is yellow instead of pink.",
                   "the rowing boat is green instead of red.",
@@ -592,7 +592,7 @@ final class Scenes {
                   "the sun is gone from the sky; plain sky is where it was.",
                   "the elephant is pink instead of grey.",
                   "the zebra is gone; plain grass is where it was.",
-                  "the lion's mane is black instead of brown.",
+                  "the lion's mane is orange instead of brown.",
                   "the ostrich is gone; plain grass is where it was.",
                   "the rhinoceros is blue instead of grey.",
                   "the giraffe wears a red scarf.",
@@ -774,7 +774,7 @@ final class Scenes {
                   "the flowers in the meadow are yellow instead of purple.",
                   "the sun is gone from the sky; plain sky is where it was.",
                   "the chalet's roof is green instead of red.",
-                  "the cow is black instead of brown.",
+                  "the cow is white instead of brown.",
                   "a small red boat floats on the lake.")),
           new Scene(
               "pets",
