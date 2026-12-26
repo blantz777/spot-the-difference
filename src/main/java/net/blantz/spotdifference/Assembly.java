@@ -28,8 +28,12 @@ import org.slf4j.LoggerFactory;
  */
 final class Assembly {
 
-  /** No difference comes closer than this to another (pixels to each side of a patch). */
-  static final int APART = 30;
+  /**
+   * No difference comes closer than this to another (pixels to each side of a patch): just past
+   * where a patch fades out, so two never blend into each other, and near enough that a big
+   * difference doesn't shut out the things beside it.
+   */
+  static final int APART = 8;
 
   /** A patch fades into the picture over this many pixels to each side of its edge. */
   static final int FEATHER = 6;
@@ -76,9 +80,25 @@ final class Assembly {
    *     already there
    */
   int add(final BufferedImage changed, final int most) {
+    return add(changed, most, false);
+  }
+
+  /**
+   * Takes differences from a picture the painter changed.
+   *
+   * @param changed the scene painted again with something changed; one of another size is left out
+   * @param most how many differences to take from it at most
+   * @param alone whether to take nothing when the picture differs in more than one place: asked to
+   *     take one thing away, the painter may take others or parts of them too, and none of those
+   *     places can be told from the one asked for
+   * @return how many were taken: those big enough, biggest first, that keep clear of the ones
+   *     already there
+   */
+  int add(final BufferedImage changed, final int most, final boolean alone) {
     if (changed.getWidth() != w || changed.getHeight() != h) return 0;
     final int[] pixels = changed.getRGB(0, 0, w, h, null, 0, w);
     final List<Differences.Patch> patches = Differences.find(first, pixels, w, h, smallest);
+    if (alone && patches.size() > 1) return 0;
     int added = 0;
     for (final Differences.Patch patch : patches) {
       if (added >= most) break;

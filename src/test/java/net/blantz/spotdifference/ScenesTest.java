@@ -66,15 +66,34 @@ class ScenesTest {
     final Scene farm = Scenes.find("farm").orElseThrow();
     final List<String> one = Scenes.shuffled(farm, 1);
     assertThat(one).hasSize(16).doesNotHaveDuplicates();
-    assertThat(one.subList(0, 12)).containsExactlyInAnyOrderElementsOf(farm.changes());
-    assertThat(one.subList(0, 12)).isNotEqualTo(farm.changes());
-    // The changes that fit any scene come last, in their own order.
-    assertThat(one.subList(12, 16)).isEqualTo(Scenes.EXTRAS);
+    assertThat(one).containsAll(farm.changes());
+    // What recolours or adds comes first, shuffled; what takes something away comes last.
+    final List<String> gone = farm.changes().stream().filter(Scenes::removes).toList();
+    final List<String> other = farm.changes().stream().filter(c -> !Scenes.removes(c)).toList();
+    assertThat(gone).hasSize(4);
+    assertThat(one.subList(0, 8)).containsExactlyInAnyOrderElementsOf(other).isNotEqualTo(other);
+    assertThat(one.subList(12, 16)).containsExactlyInAnyOrderElementsOf(gone).isNotEqualTo(gone);
+    // The changes that fit any scene come between them, in their own order.
+    assertThat(one.subList(8, 12)).isEqualTo(Scenes.EXTRAS);
     assertThat(Scenes.EXTRAS.get(0))
         .isEqualTo("add a small red ladybug in the bottom left corner of the picture.");
     assertThat(Scenes.shuffled(farm, 1)).isEqualTo(one);
     assertThat(Scenes.shuffled(farm, 2)).isNotEqualTo(one);
     // The scene's own list stays as it is.
     assertThat(farm.changes().get(0)).isEqualTo("the tractor is blue instead of green.");
+  }
+
+  @Test
+  void knowsAChangeThatTakesSomethingAway() {
+    assertThat(Scenes.removes("the sun is gone from the sky; plain sky is where it was.")).isTrue();
+    assertThat(Scenes.removes("the clouds are gone.")).isTrue();
+    assertThat(Scenes.removes("the tractor is blue instead of green.")).isFalse();
+    assertThat(Scenes.EXTRAS).noneMatch(Scenes::removes);
+    // Every scene has enough that the painter does reliably, with the extras, for a hard puzzle.
+    assertThat(Scenes.all())
+        .allSatisfy(
+            scene ->
+                assertThat(scene.changes().stream().filter(c -> !Scenes.removes(c)).count())
+                    .isGreaterThanOrEqualTo(4));
   }
 }

@@ -151,6 +151,30 @@ class PuzzleJobsTest {
   }
 
   @Test
+  void whatIsTakenAwayCountsOnlyWhenNothingElseWentWithIt() throws Exception {
+    final PuzzleStore store = new PuzzleStore(dir);
+    final List<String> removals = new ArrayList<>();
+    when(art.scene(any(), anyInt())).thenReturn(PAINTED);
+    when(art.changed(any(), any(), anyInt()))
+        .thenAnswer(
+            call -> {
+              final String prompt = call.getArgument(0);
+              if (!Scenes.removes(prompt)) return PAINTED;
+              removals.add(prompt);
+              // The first took a neighbour too; the others took just what was asked.
+              return removals.size() == 1 ? changedAt(0, 1) : changedAt(removals.size());
+            });
+    jobs(store).submit(ASKED, FARM, Level.EASY);
+    verify(art, times(16)).changed(any(), any(), anyInt());
+    assertThat(removals).hasSize(4);
+    assertThat(store.find(Samples.ID).orElseThrow().spots()).hasSize(3);
+    final BufferedImage second = Pictures.read(store.second(Samples.ID).orElseThrow());
+    assertThat(second.getRGB(35, 30) & 0xff).isLessThan(0x20);
+    assertThat(second.getRGB(135, 30) & 0xff).isLessThan(0x20);
+    assertThat(second.getRGB(235, 30) & 0xff).isGreaterThan(0xd0);
+  }
+
+  @Test
   void theLastChangeGivesOnlyWhatIsStillWanted() throws Exception {
     final PuzzleStore store = new PuzzleStore(dir);
     when(art.scene(any(), anyInt())).thenReturn(PAINTED);

@@ -27,10 +27,15 @@ Status: built 2026-12-14; in Forgejo, CI and cluster-build the same day, under l
    own.
 4. `Assembly` pastes only the patches, feathered at the edge, into a copy of the scene. Everything
    else in the second picture is the first picture's own pixels, so there is nothing to find but
-   the differences. A patch closer than 30 pixels to one already taken is left out, and one
-   changed picture gives two differences at most.
-5. This goes on until the level's number is found or the changes run out (the scene's twelve in
-   the puzzle's own order, then four that fit any scene). Three or more is a puzzle; fewer fails.
+   the differences. A patch closer than 8 pixels to one already taken is left out (30 until
+   2026-12-26, when a big recolour shut out the things beside it), and one changed picture gives
+   two differences at most.
+5. This goes on until the level's number is found or the changes run out: the scene's changes
+   that recolour or add, in the puzzle's own order, then four that fit any scene, then the
+   scene's changes that take something away. Those come last, and one counts only when its
+   picture differs in a single place (since 2026-12-26): asked to take one thing away, the
+   painter often takes its neighbours or parts of them too, which left a giraffe without its
+   head. Three or more is a puzzle; fewer fails.
 
 | Level  | Differences | Smallest patch |
 |--------|-------------|----------------|
@@ -92,7 +97,9 @@ painted makes their pictures wait. `run.sh` runs it locally. A container on `min
 ## Not done
 
 - GitHub mirror; installing the new Prometheus and Alloy entries on mini3 and defiant.
-- Hard does not always reach eight differences; the any-scene extras are untried.
+- Hard does not always reach eight differences. One change can give two rings on one thing (a
+  scarf's two loops), and a recolour is sometimes painted as a second thing (a blue windmill
+  over the barn).
 - A scene of the visitor's own words. The thirty scenes added 2026-12-25 are tried only as
   their days come: one whose changes the painter does not make fails, and the day moves on to
   the next scene.

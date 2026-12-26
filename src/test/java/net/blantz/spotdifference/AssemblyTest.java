@@ -111,13 +111,39 @@ class AssemblyTest {
   }
 
   @Test
+  void aNeighbourJustClearOfADifferenceIsTaken() {
+    final Assembly assembly = new Assembly(Samples.scene(), ANY);
+    assertThat(assembly.add(Samples.with(Samples.scene(), 50, 40, 30, 20), 2)).isEqualTo(1);
+    // One pixel further than the nearest that is refused.
+    assertThat(assembly.add(Samples.with(Samples.scene(), 116, 40, 20, 20), 2)).isEqualTo(1);
+    assertThat(assembly.second().getRGB(126, 50)).isEqualTo(PAINT);
+    assertThat(assembly.second().getRGB(65, 50)).isEqualTo(PAINT);
+  }
+
+  @Test
+  void aPictureThatDiffersInMorePlacesThanTheOneWantedGivesNothing() {
+    final BufferedImage spilled =
+        Samples.with(Samples.with(Samples.scene(), 20, 20, 20, 20), 120, 80, 40, 30);
+    final Assembly assembly = new Assembly(Samples.scene(), ANY);
+    assertThat(assembly.add(spilled, 2, true)).isZero();
+    assertThat(assembly.spots()).isEmpty();
+    assertThat(assembly.second().getRGB(140, 95)).isEqualTo(GROUND);
+    assertThat(assembly.second().getRGB(30, 30)).isEqualTo(GROUND);
+    // One place alone is the one asked for.
+    assertThat(assembly.add(Samples.with(Samples.scene(), 20, 20, 20, 20), 2, true)).isEqualTo(1);
+    assertThat(assembly.second().getRGB(30, 30)).isEqualTo(PAINT);
+    // Asked without the condition, both places are taken.
+    assertThat(new Assembly(Samples.scene(), ANY).add(spilled, 2, false)).isEqualTo(2);
+  }
+
+  @Test
   void differencesKeepClearOfEachOther() {
     final Assembly assembly = new Assembly(Samples.scene(), ANY);
     assertThat(assembly.add(Samples.with(Samples.scene(), 50, 40, 30, 20), 2)).isEqualTo(1);
     // The same place again, and one whose patch would come within APART of the first.
     assertThat(assembly.add(Samples.with(Samples.scene(), 50, 40, 30, 20), 2)).isZero();
-    assertThat(assembly.add(Samples.with(Samples.scene(), 120, 40, 20, 20), 2)).isZero();
-    assertThat(assembly.second().getRGB(130, 50)).isEqualTo(GROUND);
+    assertThat(assembly.add(Samples.with(Samples.scene(), 115, 40, 20, 20), 2)).isZero();
+    assertThat(assembly.second().getRGB(125, 50)).isEqualTo(GROUND);
     // Far enough away.
     assertThat(assembly.add(Samples.with(Samples.scene(), 150, 40, 20, 20), 2)).isEqualTo(1);
     assertThat(assembly.spots()).hasSize(2);

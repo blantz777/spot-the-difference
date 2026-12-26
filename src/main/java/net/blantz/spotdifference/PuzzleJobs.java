@@ -124,7 +124,11 @@ public class PuzzleJobs {
         if (found >= wanted) break;
         asked++;
         final byte[] changed = art.changed(Scenes.change(change), painted, seed + asked);
-        found += assembly.add(Pictures.read(changed), Math.min(PER_CHANGE, wanted - found));
+        found +=
+            assembly.add(
+                Pictures.read(changed),
+                Math.min(PER_CHANGE, wanted - found),
+                Scenes.removes(change));
         jobs.put(puzzle.id(), new Job(Stage.PAINTING, found, wanted, null));
       }
       if (found < FEWEST) {

@@ -924,16 +924,27 @@ final class Scenes {
 
   /**
    * A scene's changes in an order of the puzzle's own, so two puzzles of one scene differ in other
-   * things.
+   * things. Changes that take something away come last, after the extras: asked to take one thing
+   * away, the painter often takes its neighbours too, while it recolours and adds just what it is
+   * asked.
    *
    * @param scene the scene
    * @param seed the puzzle's seed
-   * @return its changes, every one once, then the extras that fit any scene
+   * @return its changes that recolour or add, the extras that fit any scene, then its changes that
+   *     take something away; every one once
    */
   static List<String> shuffled(final Scene scene, final long seed) {
     final List<String> changes = new ArrayList<>(scene.changes());
     Collections.shuffle(changes, new Random(seed));
-    changes.addAll(EXTRAS);
-    return changes;
+    final List<String> ordered = new ArrayList<>();
+    changes.stream().filter(change -> !removes(change)).forEach(ordered::add);
+    ordered.addAll(EXTRAS);
+    changes.stream().filter(Scenes::removes).forEach(ordered::add);
+    return ordered;
+  }
+
+  /** Whether a change takes something out of the picture ("the sun is gone ..."). */
+  static boolean removes(final String change) {
+    return change.contains(" gone");
   }
 }
