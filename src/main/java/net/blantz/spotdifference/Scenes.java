@@ -592,7 +592,7 @@ final class Scenes {
                   "the sun is gone from the sky; plain sky is where it was.",
                   "the elephant is pink instead of grey.",
                   "the zebra is gone; plain grass is where it was.",
-                  "the lion's mane is orange instead of brown.",
+                  "the lion's mane is red instead of brown.",
                   "the ostrich is gone; plain grass is where it was.",
                   "the rhinoceros is blue instead of grey.",
                   "the giraffe wears a red scarf.",
