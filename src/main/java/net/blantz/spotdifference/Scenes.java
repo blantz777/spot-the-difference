@@ -57,7 +57,7 @@ final class Scenes {
                   "the sun is gone from the sky; plain blue sky is where it was.",
                   "the duck is gone from the pond; plain water is where it was.",
                   "the scarecrow's hat is purple.",
-                  "the cat on the hay bale is black instead of orange.",
+                  "the cat on the hay bale is white instead of orange.",
                   "the round window of the barn is gone; plain red wall is where it was.",
                   "the apples on the tree are yellow instead of red.",
                   "one more small bird is flying in the sky.",
