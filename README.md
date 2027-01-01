@@ -1,5 +1,7 @@
 # Spot the Difference
 
+![Spot the Difference: a scene is painted, a few things are changed, only the patches that differ are pasted in, and that is the puzzle](docs/banner.svg)
+
 ![Today's puzzle, At the playground: two pictures side by side, two of the four differences found and ringed in both](docs/puzzle.jpg)
 
 Two pictures that look the same, with a few things changed in the second. A new puzzle is painted
